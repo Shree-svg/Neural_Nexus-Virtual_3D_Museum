@@ -122,29 +122,16 @@ technologies without external game engines.
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- GitHub Pages cannot set response headers, so CSP is a meta tag.
+       Scripts: self + the A-Frame CDN only (no inline scripts). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://aframe.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://aframe.io; worker-src blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>History Virtual Museum</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js" integrity="sha384-Q1xJxUu3g9dfxTQcxLUjh6fUzeztZikm/bryr9+vQ/OT6MIrfMvjxeYlvtA/B5ES" crossorigin="anonymous"></script>
 </head>
 
 <body>
-<script>
-AFRAME.registerComponent('mouse-zoom', {
-  init: function () {
-    const cam = this.el.getObject3D('camera');
-
-    window.addEventListener('wheel', (e) => {
-      if (!cam) return;
-
-      cam.fov += e.deltaY * 0.03;
-
-      // limit zoom range (important)
-      cam.fov = Math.max(25, Math.min(90, cam.fov));
-
-      cam.updateProjectionMatrix();
-    });
-  }
-});
-</script>
+<script src="./assets/mouse-zoom.js"></script>
 <a-scene
   background="color: #0E1117"
   fog="type: exponential; color: #cfc7b8; density: 0.035">
